@@ -1,0 +1,30 @@
+local player = game.Players.LocalPlayer
+local button = script.Parent
+
+button.MouseButton1Click:Connect(function()
+	print("Coins:", player.leaderstats.Coins.Value)
+end)local part = script.Parent
+
+part.Touched:Connect(function(hit)
+	local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+	if player then
+		player.leaderstats.Coins.Value += 10
+	end
+end)game.Players.PlayerAdded:Connect(function(player)
+	-- Tạo leaderstats
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	-- Tiền
+	local Coins = Instance.new("IntValue")
+	Coins.Name = "Coins"
+	Coins.Value = 0
+	Coins.Parent = leaderstats
+
+	-- Level
+	local Level = Instance.new("IntValue")
+	Level.Name = "Level"
+	Level.Value = 1
+	Level.Parent = leaderstats
+end)
